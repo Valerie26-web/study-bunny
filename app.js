@@ -260,13 +260,12 @@ function saveState() {
 
 function createDefaultState() {
   const today = getTodayKey();
-  const yesterday = shiftDate(today, -1);
 
   return {
     onboarded: false,
-    flowers: 86,
-    streak: 7,
-    lastDailyGoalDate: yesterday,
+    flowers: 0,
+    streak: 0,
+    lastDailyGoalDate: "",
     lastOpenedDate: today,
     lastEncouragement: "",
     purchases: [],
@@ -281,18 +280,14 @@ function createDefaultState() {
       mood: "",
     },
     subjects: {
-      science: createSubject([14, 12, 21], [[1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6]]),
-      history: createSubject([12, 12, 12], [[1, 2, 3, 4], [1, 2, 3, 4], [1, 2, 3, 4]]),
-      math: createSubject([14, 14, 14], [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]),
+      science: createSubject([14, 12, 21], [[], [], []]),
+      history: createSubject([0, 0, 0], [[], [], []]),
+      math: createSubject([0, 0, 0], [[], [], []]),
     },
     dailyPlans: {
       [today]: {
         goalClaimed: false,
-        tasks: [
-          createTask("science", "f2", 5, true, true),
-          createTask("history", "f1", 3, false, false),
-          createTask("math", "f3", 7, false, false),
-        ],
+        tasks: [],
       },
     },
   };

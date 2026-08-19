@@ -1,4 +1,4 @@
-const CACHE_NAME = "study-bunny-pwa-v1";
+const CACHE_NAME = "study-bunny-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -49,16 +49,12 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      return fetch(request).then((response) => {
+    fetch(request)
+      .then((response) => {
         const cloned = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(request, cloned));
         return response;
-      });
-    })
+      })
+      .catch(() => caches.match(request))
   );
 });
